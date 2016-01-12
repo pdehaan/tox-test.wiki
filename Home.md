@@ -62,7 +62,7 @@ And my sample package.json file:
 }
 ```
 
-Running `$ npm install` will install the local ESLint dependency which can be executed using `$ npm run lint` (both of which should be called when running `$ tox -e eslint).
+Running `$ npm install` will install the local ESLint dependency which can be executed using `$ npm run lint` (both of which should be called when running `$ tox -e eslint`).
 
 Here's the output from trying to run ESLint against the following test.js file in the tox-test project:
 ```js
@@ -124,3 +124,28 @@ ERROR:   eslint: commands failed
 $ echo $?
 1
 ```
+
+
+## Installing nvm in Docker/Ubuntu
+
+Turns out, installing [nvm](https://github.com/creationix/nvm) is really simple (if you don't mind installing cURL and piping random web scripts to bash).
+
+```sh
+$ apt-get install -y curl
+$ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.30.1/install.sh | bash
+```
+
+If all goes well, you should see the following message in your Terminal:
+> => Close and reopen your terminal to start using nvm
+
+Naturally, we don't want to do that, as closing our Terminal will reset our workspace. So you can simply re-source the ~/.bashrc file and you're good to go.
+
+```sh
+$ source ~/.bashrc
+$ nvm i 4
+# Now using node v4.2.4 (npm v2.14.12)
+$ node --version # v4.2.4
+$ npm --version # 2.14.12
+```
+
+If you re-run `$ tox -e eslint`, you should now see that your script is using the nvm managed version of Node 4 and npm@2.
