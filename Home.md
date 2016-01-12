@@ -63,3 +63,64 @@ And my sample package.json file:
 ```
 
 Running `$ npm install` will install the local ESLint dependency which can be executed using `$ npm run lint` (both of which should be called when running `$ tox -e eslint).
+
+Here's the output from trying to run ESLint against the following test.js file in the tox-test project:
+```js
+var foo= ''
+  var bar =   "s";
+```
+
+```sh
+$ tox -e eslint
+GLOB sdist-make: /home/tox-test/setup.py
+eslint inst-nodeps: /home/tox-test/.tox/dist/sample-1.0.0.zip
+eslint installed: sample==1.0.0,wheel==0.24.0
+eslint runtests: PYTHONHASHSEED='3187021664'
+eslint runtests: commands[0] | npm config set spin false
+eslint runtests: commands[1] | npm install
+eslint runtests: commands[2] | npm run lint
+
+> tox-test@0.0.0 lint /home/tox-test
+> eslint .
+
+
+/home/tox-test/test.js
+  1:5  error  "foo" is defined but never used  no-unused-vars
+  2:7  error  "bar" is defined but never used  no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+
+
+npm ERR! tox-test@0.0.0 lint: `eslint .`
+npm ERR! Exit status 1
+npm ERR!
+npm ERR! Failed at the tox-test@0.0.0 lint script.
+npm ERR! This is most likely a problem with the tox-test package,
+npm ERR! not with npm itself.
+npm ERR! Tell the author that this fails on your system:
+npm ERR!     eslint .
+npm ERR! You can get their info via:
+npm ERR!     npm owner ls tox-test
+npm ERR! There is likely additional logging output above.
+npm ERR! System Linux 4.0.9-boot2docker
+npm ERR! command "/usr/bin/nodejs" "/usr/bin/npm" "run" "lint"
+npm ERR! cwd /home/tox-test
+npm ERR! node -v v0.10.29
+npm ERR! npm -v 1.4.21
+npm ERR! code ELIFECYCLE
+npm WARN This failure might be due to the use of legacy binary "node"
+npm WARN For further explanations, please read
+/usr/share/doc/nodejs/README.Debian
+
+npm ERR!
+npm ERR! Additional logging details can be found in:
+npm ERR!     /home/tox-test/npm-debug.log
+npm ERR! not ok code 0
+ERROR: InvocationError: '/usr/bin/npm run lint'
+__________________________________________________________ summary ___________________________________________________________
+ERROR:   eslint: commands failed
+
+
+$ echo $?
+1
+```
