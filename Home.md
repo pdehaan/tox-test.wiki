@@ -5,7 +5,9 @@ If you want to install Node.js and npm into your Docker env, you can use the fol
 $ apt-get -y install nodejs-legacy npm
 ```
 
-Currently it installs a ridiculously old Node v0.10.29 and npm 1.4.21. Your mileage may vary. Probably better to try and figure out how to easily install [nvm] into Ubuntu.
+Currently it installs a ridiculously old Node v0.10.29 and npm 1.4.21. Your mileage may vary.
+
+**NOTE:** [You're probably better off installing nvm into Ubuntu](https://github.com/pdehaan/tox-test/wiki#installing-nvm-in-dockerubuntu)
 
 Once you have Node and npm installed, you can tweak your tox.ini file to also call npm tasks/scripts.
 Here's a sample tox.ini file:
